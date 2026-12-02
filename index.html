@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Study<span>Track</span></div>
+    <span class="tag">Student Task Manager</span>
+  </header>
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">YOUR STUDY WORKSPACE</p>
+      <h1>Plan better. <span>Learn smarter.</span></h1>
+      <p>Keep assignments, study sessions, and deadlines in one simple place.</p>
+    </section>
+    <section class="stats">
+      <article class="stat"><p>Total tasks</p><strong id="totalCount">0</strong></article>
+      <article class="stat"><p>In progress</p><strong id="progressCount">0</strong></article>
+      <article class="stat"><p>Completed</p><strong id="completedCount">0</strong></article>
+    </section>
+    <section id="authPanel" class="auth-panel">
+      <div>
+        <p class="eyebrow">YOUR ACCOUNT</p>
+        <h2 id="authHeading">Sign in</h2>
+        <p>Sign in or create an account to load and save your tasks.</p>
+      </div>
+      <form id="authForm">
+        <label>Username<input name="username" autocomplete="username" required maxlength="150"></label>
+        <label id="authEmail">Email<input name="email" type="email" autocomplete="email"></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required minlength="8"></label>
+        <div class="form-actions">
+          <button id="loginAccount" type="submit" value="login">Sign in</button>
+          <button id="registerAccount" class="secondary-button" type="button" hidden>Create account</button>
+          <button id="cancelRegistration" class="secondary-button" type="button" hidden>Cancel</button>
+        </div>
+        <p id="authMessage" class="message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <section class="task-panel">
+      <div class="panel-heading">
+        <div><p class="eyebrow">STAY ON TOP OF IT</p><h2>My tasks</h2></div>
+        <div class="panel-actions">
+          <button id="signOut" class="secondary-button" type="button" hidden>Sign out</button>
+          <button id="addTask" type="button" disabled>+ Add task</button>
+        </div>
+      </div>
+      <p id="taskMessage" class="message" role="status" aria-live="polite"></p>
+      <div id="taskList" class="task-list"></div>
+    </section>
+  </main>
+  <dialog id="taskDialog" class="task-dialog">
+    <form id="taskForm">
+      <input name="task_id" type="hidden">
+      <p class="eyebrow">NEW TASK</p>
+      <h2 id="taskDialogHeading">Add a task</h2>
+      <label>Title<input name="title" required maxlength="160" autofocus></label>
+      <label>Description<textarea name="description" rows="3"></textarea></label>
+      <div class="form-row">
+        <label>Due date<input name="due_date" type="date"></label>
+        <label>Priority
+          <select name="priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </label>
+      </div>
+      <label>Category
+        <select name="category">
+          <option value="">No category</option>
+        </select>
+      </label>
+      <label>Status
+        <select name="status">
+          <option value="pending">Pending</option>
+          <option value="in_progress">In progress</option>
+          <option value="completed">Completed</option>
+        </select>
+      </label>
+      <div class="form-actions">
+        <button id="cancelTask" class="secondary-button" type="button">Cancel</button>
+        <button id="saveTask" type="submit">Save task</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
